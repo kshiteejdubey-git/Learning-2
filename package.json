@@ -1,0 +1,40 @@
+{
+  "name": "lms-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-Tenant LMS SaaS & White-Label Platform",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "apps/mobile",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@lms/api run start:dev",
+    "dev:web": "npm --workspace=@lms/web run dev",
+    "dev:mobile": "npm --workspace=@lms/mobile run start",
+    "build": "npm run build:packages && npm --workspace=@lms/api run build && npm --workspace=@lms/web run build",
+    "build:packages": "npm --workspace=@lms/types run build && npm --workspace=@lms/config run build && npm --workspace=@lms/shared run build",
+    "lint": "eslint \"apps/*/src/**/*.{ts,tsx}\" \"packages/*/src/**/*.{ts,tsx}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "db:generate": "npm --workspace=@lms/api run db:generate",
+    "db:migrate": "npm --workspace=@lms/api run db:migrate",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
+

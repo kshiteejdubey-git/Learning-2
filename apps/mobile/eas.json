@@ -1,0 +1,45 @@
+{
+  "cli": {
+    "version": ">= 14.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview-apk": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production-aab": {
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "naushad-chemistry-apk": {
+      "extends": "preview-apk",
+      "env": {
+        "EXPO_PUBLIC_TENANT_SLUG": "naushad-chemistry"
+      }
+    },
+    "naushad-chemistry-aab": {
+      "extends": "production-aab",
+      "env": {
+        "EXPO_PUBLIC_TENANT_SLUG": "naushad-chemistry"
+      }
+    },
+    "apex-physics-aab": {
+      "extends": "production-aab",
+      "env": {
+        "EXPO_PUBLIC_TENANT_SLUG": "apex-physics"
+      }
+    }
+  }
+}
+

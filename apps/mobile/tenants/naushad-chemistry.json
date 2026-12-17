@@ -1,0 +1,12 @@
+{
+  "slug": "naushad-chemistry",
+  "appName": "Naushad Chemistry Classes",
+  "androidPackage": "com.naushadchemistry.app",
+  "primaryColor": "#0F766E",
+  "secondaryColor": "#134E4A",
+  "splashBackgroundColor": "#0F766E",
+  "iconPath": "./assets/tenants/naushad-chemistry/icon.png",
+  "splashImagePath": "./assets/tenants/naushad-chemistry/splash.png",
+  "apiUrl": "https://api.lmsplatform.com/api/v1",
+  "isWhiteLabel": true
+}

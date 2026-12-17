@@ -1,0 +1,13 @@
+{
+  "slug": "apex-physics",
+  "appName": "Apex Physics Academy",
+  "androidPackage": "com.apexphysics.app",
+  "primaryColor": "#1D4ED8",
+  "secondaryColor": "#1E3A8A",
+  "splashBackgroundColor": "#1D4ED8",
+  "iconPath": "./assets/tenants/apex-physics/icon.png",
+  "splashImagePath": "./assets/tenants/apex-physics/splash.png",
+  "apiUrl": "https://api.lmsplatform.com/api/v1",
+  "isWhiteLabel": true
+}
+
