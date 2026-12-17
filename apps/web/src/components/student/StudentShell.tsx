@@ -8,6 +8,7 @@ import {
   getActiveInstituteSlug,
   getStudentToken,
   setStudentToken,
+  STUDENT_AUTH_CHANGE_EVENT,
   studentApi,
 } from '@/lib/student-api';
 
@@ -43,7 +44,10 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
-    setIsLoggedIn(Boolean(getStudentToken()));
+    const syncAuth = () => setIsLoggedIn(Boolean(getStudentToken()));
+    syncAuth();
+    window.addEventListener(STUDENT_AUTH_CHANGE_EVENT, syncAuth);
+    window.addEventListener('storage', syncAuth);
     const slug = getActiveInstituteSlug();
     studentApi
       .getPublicCatalog(slug)
@@ -59,6 +63,10 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         }
       })
       .catch(() => undefined);
+    return () => {
+      window.removeEventListener(STUDENT_AUTH_CHANGE_EVENT, syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
   }, [pathname]);
 
   // Enforce single-device session on web: kick out if session was revoked on another device

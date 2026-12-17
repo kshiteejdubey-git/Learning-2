@@ -7,10 +7,13 @@ export function getStudentToken(): string | null {
   return window.sessionStorage.getItem(TOKEN_KEY);
 }
 
+export const STUDENT_AUTH_CHANGE_EVENT = 'lms-student-auth-change';
+
 export function setStudentToken(token: string | null): void {
   if (typeof window === 'undefined') return;
   if (token) window.sessionStorage.setItem(TOKEN_KEY, token);
   else window.sessionStorage.removeItem(TOKEN_KEY);
+  window.dispatchEvent(new Event(STUDENT_AUTH_CHANGE_EVENT));
 }
 
 export function getActiveInstituteSlug(): string {
@@ -22,6 +25,18 @@ export function getActiveInstituteSlug(): string {
     return fromQuery;
   }
   return window.sessionStorage.getItem(SLUG_KEY) ?? 'naushad-chemistry';
+}
+
+async function throwApiError(res: Response, token: string | null, fallback?: string): Promise<never> {
+  if (res.status === 401) {
+    if (token) setStudentToken(null);
+    throw new Error('UNAUTHORIZED');
+  }
+  const body = await res.json().catch(() => ({}));
+  const msg = Array.isArray(body.message)
+    ? body.message.join(', ')
+    : body.message ?? fallback ?? `Request failed (${res.status})`;
+  throw new Error(msg);
 }
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
@@ -36,17 +51,8 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
     },
   });
 
-  if (res.status === 401 || res.status === 403) {
-    if (token) setStudentToken(null);
-    throw new Error('UNAUTHORIZED');
-  }
-
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    const msg = Array.isArray(body.message)
-      ? body.message.join(', ')
-      : body.message ?? `Request failed (${res.status})`;
-    throw new Error(msg);
+    await throwApiError(res, token);
   }
 
   return (await res.json()) as T;
@@ -125,12 +131,8 @@ export const studentApi = {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
-    if (res.status === 401 || res.status === 403) {
-      if (token) setStudentToken(null);
-      throw new Error('UNAUTHORIZED');
-    }
     if (!res.ok) {
-      throw new Error(`Failed to load protected PDF (${res.status})`);
+      await throwApiError(res, token, `Failed to load protected PDF (${res.status})`);
     }
     const buffer = await res.arrayBuffer();
     return new Uint8Array(buffer);
